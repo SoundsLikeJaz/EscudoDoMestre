@@ -22,8 +22,8 @@ public class MesaService {
         return this.mesaRepository.save(mesa);
     }
 
-    public List<Mesa> listar() {
-        return this.mesaRepository.findAll();
+    public List<Mesa> listarPorMestre(String mestre) {
+        return this.mesaRepository.findByMestre(mestre);
     }
 
     public Mesa buscarPorId(Long id) {

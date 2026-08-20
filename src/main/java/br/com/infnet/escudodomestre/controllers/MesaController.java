@@ -1,5 +1,7 @@
 package br.com.infnet.escudodomestre.controllers;
 
+import br.com.infnet.escudodomestre.client.FichaMicroserviceClient;
+import br.com.infnet.escudodomestre.dto.FichaDTO;
 import br.com.infnet.escudodomestre.model.Mesa;
 import br.com.infnet.escudodomestre.services.MesaService;
 import org.springframework.http.ResponseEntity;
@@ -13,29 +15,36 @@ import java.util.List;
 public class MesaController {
 
     private final MesaService mesaService;
+    private final FichaMicroserviceClient fichaMicroserviceClient;
 
-    public MesaController(MesaService mesaService) {
+    public MesaController(MesaService mesaService, FichaMicroserviceClient fichaMicroserviceClient) {
         this.mesaService = mesaService;
+        this.fichaMicroserviceClient = fichaMicroserviceClient;
     }
 
     @PostMapping("/")
     public ResponseEntity<Mesa> criarMesa(@RequestBody Mesa mesa) {
-        return ResponseEntity.ok(mesaService.criar(mesa));
+        return ResponseEntity.ok(this.mesaService.criar(mesa));
     }
 
-    @GetMapping("/")
-    public ResponseEntity<List<Mesa>> listarMesas() {
-        return ResponseEntity.ok(mesaService.listar());
+    @GetMapping("/mestre/{mestre}")
+    public ResponseEntity<List<Mesa>> listarPorMestre(@PathVariable String mestre) {
+        return ResponseEntity.ok(this.mesaService.listarPorMestre(mestre));
+    }
+
+    @GetMapping("/{mesaId}/fichas")
+    public ResponseEntity<List<FichaDTO>> listarFichas(@PathVariable Long mesaId) {
+        return ResponseEntity.ok(this.fichaMicroserviceClient.listarPorMesa(mesaId));
     }
 
     @GetMapping("/{id}")
     public ResponseEntity<Mesa> buscarMesaPorId(@PathVariable Long id) {
-        return ResponseEntity.ok(mesaService.buscarPorId(id));
+        return ResponseEntity.ok(this.mesaService.buscarPorId(id));
     }
 
     @PutMapping("/{id}")
     public ResponseEntity<Mesa> atualizarMesa(@PathVariable Long id, @RequestBody Mesa mesa) {
-        return ResponseEntity.ok(mesaService.atualizar(id, mesa));
+        return ResponseEntity.ok(this.mesaService.atualizar(id, mesa));
     }
 
     @DeleteMapping("/{id}")

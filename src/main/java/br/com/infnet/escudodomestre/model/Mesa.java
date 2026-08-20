@@ -19,7 +19,4 @@ public class Mesa {
     private String nome;
     private String descricao;
     private String mestre;
-
-    @OneToMany(mappedBy = "mesa", cascade = CascadeType.ALL)
-    private List<Ficha> jogadores;
 }

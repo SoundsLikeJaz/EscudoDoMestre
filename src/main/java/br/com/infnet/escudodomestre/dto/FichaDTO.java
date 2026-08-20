@@ -1,18 +1,13 @@
-package br.com.infnet.escudodomestre.model;
+package br.com.infnet.escudodomestre.dto;
 
-import com.fasterxml.jackson.annotation.JsonIgnore;
-import jakarta.persistence.*;
 import lombok.AllArgsConstructor;
 import lombok.Data;
 import lombok.NoArgsConstructor;
 
 @Data
-@AllArgsConstructor
 @NoArgsConstructor
-@Entity
-public class Ficha {
-    @Id
-    @GeneratedValue(strategy = GenerationType.IDENTITY)
+@AllArgsConstructor
+public class FichaDTO {
     private Long id;
 
     private String jogador;
@@ -21,7 +16,6 @@ public class Ficha {
     private String ancestralidade;
     private String aprendiz;
     private String especialista;
-    private String mestre;
     private int nivel;
     private String profissao;
     private int poder;
@@ -37,8 +31,5 @@ public class Ficha {
     private int corrupcao;
     private int insanidade;
 
-    @ManyToOne
-    @JoinColumn(name = "mesa_id")
-    @JsonIgnore
-    private Mesa mesa;
+    private Long mesaId;
 }
